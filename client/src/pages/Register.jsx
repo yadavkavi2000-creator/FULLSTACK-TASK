@@ -1,40 +1,34 @@
-"use client";
-
 import { useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import axios from "@/lib/axios";
-import Card from "@/components/Card";
-import Input from "@/components/Input";
-import Button from "@/components/Button";
+import { Link } from "react-router-dom";
+import axios from "../api/axios.js";
+import Card from "../components/Card.jsx";
+import Input from "../components/Input.jsx";
+import Button from "../components/Button.jsx";
 
 export default function RegisterPage() {
-  const router = useRouter();
   const [form, setForm] = useState({ name: "", email: "", password: "" });
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [apiError, setApiError] = useState("");
 
   const validate = () => {
-    const newErrors: Record<string, string> = {};
+    const newErrors = {};
     if (!form.name.trim()) newErrors.name = "Name is required.";
     if (!form.email.trim()) newErrors.email = "Email is required.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-      newErrors.email = "Enter a valid email.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) newErrors.email = "Enter a valid email.";
     if (!form.password) newErrors.password = "Password is required.";
-    else if (form.password.length < 6)
-      newErrors.password = "Password must be at least 6 characters.";
+    else if (form.password.length < 6) newErrors.password = "Password must be at least 6 characters.";
     return newErrors;
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
     setErrors({ ...errors, [e.target.name]: "" });
     setApiError("");
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -45,9 +39,9 @@ export default function RegisterPage() {
     try {
       const res = await axios.post("/api/auth/register", form);
       setSuccessMessage(res.data.message);
-    } catch (err: unknown) {
-      const error = err as { response?: { data?: { message?: string } } };
-      setApiError(error.response?.data?.message || "Registration failed. Please try again.");
+    } catch (err) {
+      const message = err?.response?.data?.message || "Registration failed. Please try again.";
+      setApiError(message);
     } finally {
       setIsLoading(false);
     }
@@ -56,12 +50,15 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-8 sm:py-12">
       <div className="w-full max-w-md">
-        {/* Logo / Brand */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary mb-4">
             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+              />
             </svg>
           </div>
           <h1 className="text-xl sm:text-2xl font-bold text-gray-900">Create an account</h1>
@@ -78,7 +75,7 @@ export default function RegisterPage() {
               </div>
               <h2 className="text-lg font-semibold text-gray-900 mb-2">Check your inbox</h2>
               <p className="text-gray-600 text-sm">{successMessage}</p>
-              <Link href="/login" className="mt-4 inline-block text-primary font-medium text-sm hover:underline">
+              <Link to="/login" className="mt-4 inline-block text-primary font-medium text-sm hover:underline">
                 Go to Login →
               </Link>
             </div>
@@ -131,7 +128,7 @@ export default function RegisterPage() {
 
         <p className="text-center text-gray-500 text-sm mt-6">
           Already have an account?{" "}
-          <Link href="/login" className="text-primary font-medium hover:underline">
+          <Link to="/login" className="text-primary font-medium hover:underline">
             Sign in
           </Link>
         </p>
@@ -139,3 +136,4 @@ export default function RegisterPage() {
     </div>
   );
 }
+

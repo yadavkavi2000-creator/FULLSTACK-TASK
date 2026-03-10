@@ -11,15 +11,13 @@ const profileRoutes = require("./routes/profileRoutes");
 const app = express();
 
 const allowedOrigins = [
-  "http://localhost:3000",
-  "https://domain.com", // Replace with your actual frontend domain
+  "http://localhost:5174",
   process.env.CLIENT_URL,
 ].filter(Boolean);
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (curl, Postman, server-to-server)
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
