@@ -21,7 +21,7 @@ pids/
 *.pid.lock
 
 # OS files
-.DS_Store
+.DS_Storek
 Thumbs.db
 
 # Editor directories
